@@ -18,16 +18,16 @@ separator_block_width=15
 
 [keyboard-layout]
 label= 
-command=$HOME/.config/scripts/get_keyboard_layout.sh
+command=$HOME/.config/scripts/get_keyboard_layout.sh --sway
 interval=1
 
 [check-internet-connection]
 command=$HOME/.config/scripts/check_internet_connection.sh
 interval=10
 
-# [check-if-bluetooth]
-# command=$HOME/.config/scripts/check_if_bluetooth.sh
-# interval=5
+[check-if-bluetooth]
+command=$HOME/.config/scripts/check_if_bluetooth.sh
+interval=5
 
 [get-battery-percentage]
 command=$HOME/.config/scripts/get_battery_percentage.sh
@@ -36,3 +36,4 @@ interval=300
 [time]
 command=$HOME/.config/scripts/get_date_time.sh
 interval=1
+

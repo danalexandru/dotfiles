@@ -117,6 +117,7 @@ output "eDP-1" {
 
 output "HDMI-A-1" {
     mode "1920x1080@180.000"
+    // mode "2880x1800@60.000"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
     scale 1
@@ -142,7 +143,7 @@ output "HDMI-A-1" {
 // https://yalter.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 8
+    gaps 10
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -305,10 +306,15 @@ layout {
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 // spawn-sh-at-startup "sleep 3 && ~/.config/scripts/set-dark-theme-gnome.sh"
+spawn-sh-at-startup "systemctl --user start dms.service"
 spawn-sh-at-startup "/usr/libexec/kf6/polkit-kde-authentication-agent-1"
 spawn-sh-at-startup "~/.config/scripts/start-swayidle.sh"
 // spawn-sh-at-startup "swaybg -i ~/Pictures/Backgrounds/Cyberpunk/2099840-97201893.jpg"
-spawn-sh-at-startup "swaybg -i ~/Pictures/Backgrounds/Gruvbox/starry-sky.png"
+// spawn-sh-at-startup "swaybg -i ~/Pictures/Backgrounds/Gruvbox/starry-sky.png"
+spawn-sh-at-startup "swaybg -i ~/Pictures/Backgrounds/Gruvbox/282828.png"
+spawn-sh-at-startup "/usr/bin/udiskie"
+
+spawn-sh-at-startup "xwayland-satellite"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
@@ -391,7 +397,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="obsidian"
+    match app-id="md.obsidian.Obsidian"
     open-maximized true
 }
 
@@ -426,8 +432,8 @@ layer-rule {
 
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
-/-window-rule {
-    geometry-corner-radius 10
+window-rule {
+    geometry-corner-radius 6
     clip-to-geometry true
 }
 
@@ -478,10 +484,11 @@ binds {
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
     // Custom settings for handling play, pause, next and previous events
-    XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
-    XF86AudioPause allow-when-locked=true { spawn-sh "playerctl play-pause"; }
-    XF86AudioNext      allow-when-locked=true { spawn-sh "playerctl next"; }
-    XF86AudioPrev      allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioPause       allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+    XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
 
     // Example brightness key mappings for brightnessctl.
     // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
