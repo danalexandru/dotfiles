@@ -1,7 +1,6 @@
 # Folders
 minidlna/art_cache
 minidlna/backup/art_cache
-emacs
 
 # GIMP
 GIMP/2.10/*
@@ -35,6 +34,11 @@ vlc/vlc
 zathura/zathura
 nitrogen/bg-saved.cfg
 nitrogen/nitrogen
+
+# Emacs
+emacs/*~
+emacs/elpa/*
+emacs/eln-cache/*
 
 # Logs
 *.log

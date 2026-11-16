@@ -1,3 +1,4 @@
+;; Set variables
 (setq custom-file "~/.config/emacs/custom.el")
 
 ;; Theme
@@ -13,6 +14,8 @@
 (setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode 1)
 
+(set-frame-font "JetBrains Mono 11")
+
 ;; Dashboard
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
@@ -27,15 +30,6 @@
                           (bookmarks . 5)))
   (dashboard-setup-startup-hook))
 
-;; Evil-Mode
-(use-package evil :demand t)
-(evil-mode 1)
-
-;; Evil Comments
-(use-package evil-commentary
-  :ensure t
-  :after evil
-  :config
-  (evil-commentary-mode 1))
-
+;; Load Additional files
 (load-file custom-file)
+(load-file "~/.config/emacs/config.el")
