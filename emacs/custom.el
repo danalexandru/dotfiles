@@ -9,8 +9,8 @@
      "f2f7fbafdb70d61c6018a6d902b0f1420400da4d25397a79d0096b36d5a79307"
      default))
  '(package-selected-packages
-   '(cargo dashboard evil evil-commentary gruber-darker-theme
-	   gruvbox-theme magit)))
+   '(cargo dashboard evil evil-collection evil-commentary
+	   gruber-darker-theme gruvbox-theme magit)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.

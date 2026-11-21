@@ -1,7 +1,3 @@
-;; Evil-Mode
-(use-package evil :demand t)
-(evil-mode 1)
-
 ;; Evil Comments
 (use-package evil-commentary
   :ensure t
@@ -16,7 +12,6 @@
 (require 'simpc-mode)
 ;; Automatically enabling simpc-mode on files with extensions like .h, .c, .cpp, .hpp
 (add-to-list 'auto-mode-alist '("\\.[hc]\\(pp\\)?\\'" . simpc-mode))
-
 
 ;; KeyBindings
 ;; ;; Copy / Paste
@@ -50,25 +45,9 @@
 ;; ;; IBuffer
 (global-set-key (kbd "C-x C-b") #'ibuffer)
 
+;; ;; Make ESC quit prompts
+(global-set-key (kbd "<escape>") 'keyboard-escape-quit)
 
-;; go
-;; (require 'lsp-mode)
-;; (add-hook 'go-mode-hook #'lsp-deferred)
+;; Delete annoying `M-x compile` text
+(setq compile-command "")
 
-;; ;; Set up before-save hooks to format buffer and add/delete imports.
-;; ;; Make sure you don't have other gofmt/goimports hooks enabled.
-;; (defun lsp-go-install-save-hooks ()
-;;   (add-hook 'before-save-hook #'lsp-format-buffer t t)
-;;   (add-hook 'before-save-hook #'lsp-organize-imports t t))
-;; (add-hook 'go-mode-hook #'lsp-go-install-save-hooks)
-
-;; (require 'project)
-
-;; (defun project-find-go-module (dir)
-;;   (when-let ((root (locate-dominating-file dir "go.mod")))
-;;     (cons 'go-module root)))
-
-;; (cl-defmethod project-root ((project (head go-module)))
-;;   (cdr project))
-
-;; (add-hook 'project-find-functions #'project-find-go-module)
