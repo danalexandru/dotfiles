@@ -1,14 +1,31 @@
 ;; General Stuff
-(tool-bar-mode 0)        ; disable toolbar
-(menu-bar-mode 0)        ; disable menu bar
-(scroll-bar-mode 0)      ; disable scrollbar
-(column-number-mode 1)   ; enable column number mode
-(blink-cursor-mode 0)    ; disable blinking cursor
+(tool-bar-mode 0)                                       ; disable toolbar
+(menu-bar-mode 0)                                       ; disable menu bar
+(scroll-bar-mode 0)                                     ; disable scrollbar
+(column-number-mode 1)                                  ; enable column number mode
+(blink-cursor-mode 0)                                   ; disable blinking cursor
+(global-hl-line-mode 1)                                 ; enable colorling to highlight line cursor is on
+(global-visual-line-mode 1)                             ; Visually wrap long lines in all buffers
+(push '(fullscreen . maximized) default-frame-alist)    ; maximize emacs window
 
+;; Clock Custom options
+(setq display-time-day-and-date t                                                   ; Add date and time to status bar
+      display-time-24hr-format t                                                    ; Make sure the time is displayed in 24h format                                                    
+      display-time-default-load-average nil)                                        ; Hide the load time
+(setq global-mode-string (delq 'display-time-string global-mode-string))            ; Stop the clock from appearing with the other misc info
+(setq-default mode-line-format                                                      ; Put only the clock at the far right
+  (append (remq 'mode-line-end-spaces (default-value 'mode-line-format))
+          '(mode-line-format-right-align display-time-string " ")))
+(display-time-mode 1)                                                               ; Show Time in status bar
 
 ;; Relative numbers
-(setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode 1)
+(setq display-line-numbers-type 'relative)
+(dolist (mode '(org-mode-hook
+                term-mode-hook
+                shell-mode-hook
+                eshell-mode-hook))
+  (add-hook mode (lambda() (display-line-numbers-mode 0))))
 
 
 ;; Font
@@ -55,5 +72,6 @@
 ;; Load Additional files
 (load-file custom-file)
 (load-file "~/.config/emacs/config.el")
+(load-file "~/.config/emacs/keybindings.el")
 (load-file "~/.config/emacs/languages.el")
 
