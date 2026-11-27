@@ -1,48 +1,15 @@
-;; General config
-(ido-mode 1)                         ; enable ido
-(ido-everywhere 1)                   ; enable ido everywhere (separate package make sure to install it
-(savehist-mode 1)                    ; remembers command history across sessions
-(fido-vertical-mode 1)               ; or (icomplete-vertical-mode 1) for a less opinionated version
+; General config
+(ido-mode 1)                         ; Enable ido
+(ido-everywhere 1)                   ; Enable ido everywhere (separate package make sure to install it
+(savehist-mode 1)                    ; Remembers command history across sessions
+(fido-vertical-mode 1)               ; Or (icomplete-vertical-mode 1) for a less opinionated version
+(setq completions-sort 'historical)  ; Rank M-x commands based on previous usage
 
 
-;; ;; Ivy Mode
-;; (use-package ivy
-;;   :ensure t
-;;   :demand t
-;;   :diminish
-;;   :bind (("C-s" . swiper)
-;;          :map ivy-minibuffer-map
-;;          ("TAB" . ivy-alt-done)
-;;          ("C-l" . ivy-alt-done)
-;;          ("C-j" . ivy-next-line)
-;;          ("C-k" . ivy-previous-line)
-;;          :map ivy-switch-buffer-map
-;;          ("C-k" . ivy-previous-line)
-;;          ("C-l" . ivy-done)
-;;          ("C-d" . ivy-switch-buffer-kill)
-;;          :map ivy-reverse-i-search-map
-;;          ("C-k" . ivy-previous-line)
-;;          ("C-d" . ivy-reverse-i-search-kill))
-;;   :config
-;;   (ivy-mode 1))
-
-;; (use-package counsel
-;;   :ensure t
-;;   :after ivy
-;;   :bind (("M-x" . counsel-M-x)
-;;          ;; ("C-x b" . counsel-ibuffer)
-;;          ;; ("C-x C-f" . counsel-find-file)
-;;          :map minibuffer-local-map
-;;          ("C-r" . counsel-minibuffer-history))
-;;   :config
-;;   (setq ivy-initial-inputs-alist nil)) ; don't start searches with ^
-
-(use-package ivy-rich
+;; Better M-x
+(use-package marginalia
   :ensure t
-  :after (ivy counsel)
-  :config
-  (ivy-rich-mode 1))
-
+  :init (marginalia-mode 1))
 
 ;; Delete annoying `M-x compile` text
 (setq compile-command "")
@@ -73,6 +40,16 @@
   :after evil
   :config
   (evil-commentary-mode 1))
+
+
+;; Dired Config
+(require 'dired-x)
+(setq dired-listing-switches "-al --group-directories-first")
+(setq dired-kill-when-opening-new-dired-buffer t   ; don't pile up a buffer per directory you visit
+      dired-dwim-target t                          ; with two windows, copy/move targets the other one
+      dired-listing-switches "-alh")               ; human-readable sizes
+(setq dired-omit-files "^\\.[^.]\\|\\`#\\|~\\'")
+(add-hook 'dired-mode-hook #'dired-omit-mode)
 
 
 ;; Others

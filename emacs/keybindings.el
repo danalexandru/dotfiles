@@ -65,3 +65,14 @@
    (if (eq (frame-parameter nil 'fullscreen) 'fullboth) nil 'fullboth)))
 
 (global-set-key (kbd "<f11>") #'my/toggle-fullscreen)
+
+
+;; Dired
+(with-eval-after-load 'dired
+  (evil-define-key 'normal dired-mode-map
+    (kbd "M-RET") #'dired-display-file          ; Preview without leaving dired
+    (kbd "h")     #'dired-up-directory          ; Go back one directory
+    (kbd "l")     #'dired-find-file             ; Open file / enter directory
+    (kbd "A")     #'dired-create-empty-file     ; Create an empty file
+    (kbd ".")     #'dired-omit-mode))           ; Toggle Hidden files
+

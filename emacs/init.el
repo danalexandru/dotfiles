@@ -11,12 +11,14 @@
 ;; Clock Custom options
 (setq display-time-day-and-date t                                                   ; Add date and time to status bar
       display-time-24hr-format t                                                    ; Make sure the time is displayed in 24h format                                                    
-      display-time-default-load-average nil)                                        ; Hide the load time
+      display-time-default-load-average nil                                         ; Hide the load time
+      display-time-mail-string "")                                                  ; Set no email for time
+(display-time-mode 1)                                                               ; Show Time in status bar
 (setq global-mode-string (delq 'display-time-string global-mode-string))            ; Stop the clock from appearing with the other misc info
 (setq-default mode-line-format                                                      ; Put only the clock at the far right
   (append (remq 'mode-line-end-spaces (default-value 'mode-line-format))
-          '(mode-line-format-right-align display-time-string " ")))
-(display-time-mode 1)                                                               ; Show Time in status bar
+          '(mode-line-format-right-align display-time-string " ")))                 ; Put a space between the clock and the far-right margin
+(display-time-update)                                                               ; Update time now so we don't wait for the clock to fully load
 
 ;; Relative numbers
 (global-display-line-numbers-mode 1)
