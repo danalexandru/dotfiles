@@ -67,9 +67,25 @@
 
 
 ;; Theme
-; (load-theme 'gruber-darker t)
-(load-theme 'gruber-darker t)
-
+;; (load-theme 'gruber-darker t)
+(load-theme 'doom-gruvbox t)
+(set-cursor-color "#fabd2f")
+(set-face-background 'hl-line "#1d2021")
+(set-face-attribute 'line-number-current-line nil 
+                    :background "#1d2021"
+                    :foreground "#fabd2f"
+                    :weight 'bold)
+(set-face-attribute 'line-number nil
+                    :foreground "#fe8019"     ; dim gray-brown for other lines
+                    :background "#282828")    ; match your buffer background (or "unspecified")
+(set-face-attribute 'mode-line nil
+                    :background "#32302f"
+                    :foreground "#ebdbb2"
+                    :box nil)
+(set-face-attribute 'mode-line-inactive nil
+                    :background "#1d2021"
+                    :foreground "#fabd2f"
+                    :box nil)
 
 ;; Load Additional files
 (load-file custom-file)

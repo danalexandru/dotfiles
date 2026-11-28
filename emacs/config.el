@@ -10,6 +10,9 @@
 (use-package marginalia
   :ensure t
   :init (marginalia-mode 1))
+(set-face-attribute 'marginalia-documentation nil
+                    :foreground "#d79921" :slant 'normal)   ;; gruvbox yellow color
+                    ;; :foreground "#cc8c3c" :slant 'normal)    ;; gruber-darker comments color
 
 ;; Delete annoying `M-x compile` text
 (setq compile-command "")
