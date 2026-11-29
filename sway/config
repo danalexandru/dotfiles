@@ -24,7 +24,8 @@ set $menu rofi -show drun
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
 # output * bg /home/aldan/Pictures/Backgrounds/Gruvbox/gnulinux.png fill
-output * bg #282828 solid_color
+# output * bg #282828 solid_color
+output * bg #181818 solid_color
 #
 # Example configuration:
 #
@@ -100,8 +101,9 @@ input type:keyboard {
 
     # Shutdown and Restart
     bindsym $alt+Escape exec shutdown now
-    bindsym $alt+Shift+Escape exec reboot
+    bindsym $alt+Ctrl+Escape exec reboot
     bindsym $alt+Ctrl+q exec swaylock
+
 #
 # Moving around:
 #
@@ -197,6 +199,16 @@ input type:keyboard {
     # Show the next scratchpad window or hide the focused scratchpad window.
     # If there are multiple scratchpad windows, this command cycles through them.
     bindsym $mod+minus scratchpad show
+
+    exec kitty --class scratch-term \
+        -o remember_window_size=no \
+        -o initial_window_width=1200 \
+        -o initial_window_height=700
+    
+    # for_window [app_id="scratch-term"] floating enable, resize set 1200 700, move position center, move scratchpad
+    for_window [app_id="scratch-term"] floating enable, move position center, move scratchpad
+    
+    bindsym $mod+grave [app_id="scratch-term"] scratchpad show, move position center
 #
 # Resizing containers:
 #
@@ -242,7 +254,14 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86AudioPrev        exec playerctl previous
 
     # Special key to take a screenshot with grim
-    bindsym Print exec grim
+    # bindsym Print exec grim
+    bindsym Print exec grim -g "$(slurp)" - | swappy -f -
+    # bindsym Print exec grim -g "$(slurp)" - | swappy -f - -o ~/Pictures/shot-$(date +%Y%m%d-%H%M%S).png
+
+
+    # Touch gestures
+    bindgesture swipe:3:left  workspace next
+    bindgesture swipe:3:right workspace prev
 
 #
 # Status Bar:
@@ -263,13 +282,15 @@ bar {
 
     colors {
         # default stuff
-        # statusline #ffffff
+        statusline #ffffff
         # background #323232
-        # inactive_workspace #323232 #323232 #5c5c5c
+        # statusline #ebdbb2
+        background #282828
+        inactive_workspace #323232 #323232 #5c5c5c
 
-        # Gruvbox
-        statusline         #ebdbb2
-        background         #282828
+        # # Gruvbox
+        # statusline         #ebdbb2
+        # background         #282828
         # orig
         # class            border  bground text    indicator child_border
         # focused_workspace   #4c7899 #285577 #ffffff
@@ -279,14 +300,14 @@ bar {
 
 
          # class            border  bground text    indicator child_border
-        # Gruvbox
-        focused_workspace  #d79921 #d79921 #1d2021
-        active_workspace   #d79921 #d79921 #1d2021
-        # focused_workspace  #ebdbb2 #076678 #fbf1c7
-        # active_workspace   #ebdbb2 #076678 #fbf1c7
-        inactive_workspace #1d2021 #1d2021 #ebdbb2
-        urgent_workspace   #2F343A #900000 #FFFFFF
-        binding_mode       #2F343A #900000 #FFFFFF
+        # # Gruvbox
+        # focused_workspace  #d79921 #d79921 #1d2021
+        # active_workspace   #d79921 #d79921 #1d2021
+        # # focused_workspace  #ebdbb2 #076678 #fbf1c7
+        # # active_workspace   #ebdbb2 #076678 #fbf1c7
+        # inactive_workspace #1d2021 #1d2021 #ebdbb2
+        # urgent_workspace   #2F343A #900000 #FFFFFF
+        # binding_mode       #2F343A #900000 #FFFFFF
     }
 }
 
@@ -296,14 +317,14 @@ titlebar_padding 2
 # class                 border  bground text    indicator child_border
 # client.focused          #285577 #285577 #ffffff #285577 #285577
 
-# Gruvbox
-# class                 border  bground text    indicator child_border
-client.focused          #d79921 #d79921 #282828 #282828   #d79921
-# client.focused          #076678 #076678 #fbf1c7 #282828   #076678
-client.focused_inactive #282828 #282828 #ebdbb2 #282828   #282828
-client.unfocused        #282828 #282828 #ebdbb2 #282828   #282828
-client.urgent           #2F343A #900000 #FFFFFF #900000   #900000
-client.placeholder      #000000 #0C0C0C #FFFFFF #000000   #0C0C0C
+# # Gruvbox
+# # class                 border  bground text    indicator child_border
+# client.focused          #d79921 #d79921 #282828 #282828   #d79921
+# # client.focused          #076678 #076678 #fbf1c7 #282828   #076678
+# client.focused_inactive #282828 #282828 #ebdbb2 #282828   #282828
+# client.unfocused        #282828 #282828 #ebdbb2 #282828   #282828
+# client.urgent           #2F343A #900000 #FFFFFF #900000   #900000
+# client.placeholder      #000000 #0C0C0C #FFFFFF #000000   #0C0C0C
 
 client.background       #FFFFFF
 
@@ -312,3 +333,11 @@ font pango:JetBrains Mono NL 10
 
 
 include /etc/sway/config.d/*
+
+# Startup
+exec swaync
+exec "~/.config/scripts/start-swayidle.sh"
+exec "/usr/libexec/kf6/polkit-kde-authentication-agent-1"
+exec "/usr/bin/udiskie"
+exec "xwayland-satellite"
+
