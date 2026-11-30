@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ; General config
 (ido-mode 1)                         ; Enable ido
 (ido-everywhere 1)                   ; Enable ido everywhere (separate package make sure to install it

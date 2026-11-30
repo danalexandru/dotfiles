@@ -1,5 +1,7 @@
+// Gruvbox
 * {
-    font: "JetBrains Mono NL 12";
+    // font: "JetBrains Mono NL 12";
+    font: "Red Hat Text Medium 12";
     g-spacing: 10px;
     g-margin: 0;
     b-color: #282828;
@@ -16,18 +18,43 @@
     w-padding: 12px;
 }
 
-configuration {
-    modi: "drun";
-    show-icons: true;
-    display-drun: " ";
+/*
+// Gruber Darker
+* {
+    // font: "JetBrains Mono NL 12";
+    font: "Red Hat Text Medium 12";
+    g-spacing: 10px;
+    g-margin: 0;
+    b-color: #181818;
+    fg-color: #E4E4EF;
+    fgp-color: #888888;
+    b-radius: 8px;
+    g-padding: 8px;
+    hl-color: #FFDD33;
+    hlt-color: #181818;
+    alt-color: #101010;
+    wbg-color: #181818;
+    w-border: 2px solid;
+    w-border-color: #E4E4EF;
+    w-padding: 12px;
 }
+*/
+
+configuration {
+    modi: "window,drun,run";
+    show-icons: true;
+    display-drun: " ";
+    display-window: " ";
+    display-run: "";
+}
+
 
 listview {
     columns: 1;
     lines: 10;
     fixed-height: true;
     fixed-columns: true;
-    cycle: false;
+    cycle: true;
     scrollbar: false;
     border: 0px solid;
 }

@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t; -*-
+
 ;; General Stuff
 (tool-bar-mode 0)                                       ; disable toolbar
 (menu-bar-mode 0)                                       ; disable menu bar
@@ -68,7 +70,7 @@
 
 ;; Theme
 ;; (load-theme 'gruber-darker t)
-(load-theme 'doom-gruvbox t)
+(load-theme 'gruvbox-dark-medium t)
 (set-cursor-color "#fabd2f")
 (set-face-background 'hl-line "#1d2021")
 (set-face-attribute 'line-number-current-line nil 

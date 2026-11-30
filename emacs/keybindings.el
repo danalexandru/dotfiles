@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;; KeyBindings
 
 ;; Copy / Paste
@@ -70,7 +71,7 @@
 ;; Dired
 (with-eval-after-load 'dired
   (evil-define-key 'normal dired-mode-map
-    (kbd "C-o") #'dired-display-file          ; Preview without leaving dired
+    (kbd "C-o") #'dired-display-file            ; Preview without leaving dired
     (kbd "h")     #'dired-up-directory          ; Go back one directory
     (kbd "l")     #'dired-find-file             ; Open file / enter directory
     (kbd "A")     #'dired-create-empty-file     ; Create an empty file
