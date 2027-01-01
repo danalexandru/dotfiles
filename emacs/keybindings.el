@@ -7,6 +7,11 @@
 (global-set-key (kbd "C-S-v") 'yank)
 
 
+;; Zoom In and Out
+(global-set-key (kbd "C-+") 'text-scale-increase)
+(global-set-key (kbd "C-_") 'text-scale-decrease)
+
+
 ;; Fast Movement
 (defun my-next-line-3 ()
   "Move cursor down three lines."
@@ -21,11 +26,8 @@
   (previous-line 3)
   (scroll-down 3))  ; The '3' is passed as the argument to previous-line
 
-;; (global-set-key (kbd "C-j") 'my-next-line-3)
-;; (global-set-key (kbd "C-k") 'my-previous-line-3)
-
 (with-eval-after-load 'evil
-  (evil-define-key '(normal visual) 'global
+  (evil-define-key 'normal 'global
     (kbd "C-j") #'my-next-line-3
     (kbd "C-k") #'my-previous-line-3
     "J" #'ignore
@@ -65,8 +67,8 @@
    nil 'fullscreen
    (if (eq (frame-parameter nil 'fullscreen) 'fullboth) nil 'fullboth)))
 
-(global-set-key (kbd "<f11>") #'my/toggle-fullscreen)
 
+(global-set-key (kbd "<f11>") #'my/toggle-fullscreen)
 
 ;; Dired
 (with-eval-after-load 'dired
@@ -76,4 +78,11 @@
     (kbd "l")     #'dired-find-file             ; Open file / enter directory
     (kbd "A")     #'dired-create-empty-file     ; Create an empty file
     (kbd ".")     #'dired-omit-mode))           ; Toggle Hidden files
+
+
+;; Compilation Mode
+(with-eval-after-load 'evil
+  (evil-define-key 'normal 'global
+    (kbd "\\ c c") #'compile
+    (kbd "\\ c r") #'recompile))
 

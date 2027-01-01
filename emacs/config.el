@@ -30,6 +30,7 @@
   (evil-mode 1))
 
 (use-package evil-collection
+  :ensure t
   :after evil
   :config
   (evil-collection-init)
@@ -79,3 +80,29 @@
   :diminish which-key-mode
   :config
   (setq which-key-idle-delay 0.3))
+
+
+;; Projectile
+(use-package projectile
+  :diminish projectile-mode
+  :config (projectile-mode +1)
+  :bind-keymap
+  ("C-c p" . projectile-command-map)
+  :init
+  ;; NOTE: Set this to the folder where you keep your Git repos!
+  (when (file-directory-p "~/Documents/Projects")
+    (setq projectile-project-search-path '("~/Documents/Projects")))
+  (setq projectile-switch-project-action #'projectile-dired))
+
+
+;; Dashboard
+(use-package dashboard
+  :ensure t
+  :config
+  (setq dashboard-startup-banner 'logo        ; 'official, 'logo, a path to an image, or a number
+        dashboard-center-content t
+        dashboard-project-backend 'projectile
+        dashboard-items '((recents   . 5)
+                          (projects  . 5)
+                          (bookmarks . 5)))
+  (dashboard-setup-startup-hook))
