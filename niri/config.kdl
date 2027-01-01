@@ -306,9 +306,10 @@ layout {
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 // spawn-sh-at-startup "sleep 3 && ~/.config/scripts/set-dark-theme-gnome.sh"
+
 spawn-sh-at-startup "systemctl --user start dms.service"
 spawn-sh-at-startup "/usr/libexec/kf6/polkit-kde-authentication-agent-1"
-spawn-sh-at-startup "~/.config/scripts/start-swayidle.sh"
+spawn-sh-at-startup "~/.config/scripts/start-swayidle.sh --dms"
 // spawn-sh-at-startup "swaybg -i ~/Pictures/Backgrounds/Cyberpunk/2099840-97201893.jpg"
 // spawn-sh-at-startup "swaybg -i ~/Pictures/Backgrounds/Gruvbox/starry-sky.png"
 spawn-sh-at-startup "swaybg -i ~/Pictures/Backgrounds/Gruvbox/282828.png"

@@ -25,6 +25,8 @@ function window_managers(){
     ln -sf "${DOTFILES_DIR}/hypr" "${CONFIG_DIR}/hypr"
     ln -sf "${DOTFILES_DIR}/waybar" "${CONFIG_DIR}/waybar"
     ln -sf "${DOTFILES_DIR}/i3" "${CONFIG_DIR}/i3"
+    ln -sf "${DOTFILES_DIR}/sway" "${CONFIG_DIR}/sway"
+    ln -sf "${DOTFILES_DIR}/niri" "${CONFIG_DIR}/niri"
     ln -sf "${DOTFILES_DIR}/i3blocks" "${CONFIG_DIR}/i3blocks"
 }
 

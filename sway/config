@@ -61,6 +61,7 @@ input type:touchpad {
 input type:keyboard {
     xkb_layout "us,ro"
     xkb_options "grp:alt_shift_toggle,compose:ralt,ctrl:nocaps"
+    # xkb_options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
 }
 #
 # You can also configure each device individually.
@@ -209,6 +210,16 @@ input type:keyboard {
     for_window [app_id="scratch-term"] floating enable, move position center, move scratchpad
     
     bindsym $mod+grave [app_id="scratch-term"] scratchpad show, move position center
+
+
+#
+# Floating Windows:
+#
+    for_window [app_id="org.gnome.Calculator"] floating enable
+    for_window [app_id="flameshot"] floating enable
+    for_window [app_id="app\.zen_browser\.zen$" title="^Picture-in-Picture$"] floating enable
+    for_window [app_id="firefox$" title="^Picture-in-Picture$"] floating enable
+
 #
 # Resizing containers:
 #
@@ -255,7 +266,8 @@ bindsym $mod+r mode "resize"
 
     # Special key to take a screenshot with grim
     # bindsym Print exec grim
-    bindsym Print exec grim -g "$(slurp)" - | swappy -f -
+    # bindsym Print exec grim -g "$(slurp)" - | swappy -f -
+    bindsym Print exec flameshot gui
     # bindsym Print exec grim -g "$(slurp)" - | swappy -f - -o ~/Pictures/shot-$(date +%Y%m%d-%H%M%S).png
 
 
@@ -283,7 +295,7 @@ bar {
     colors {
         # default stuff
         statusline #ffffff
-        # background #323232
+        # # background #323232
         # statusline #ebdbb2
         background #282828
         inactive_workspace #323232 #323232 #5c5c5c
@@ -317,16 +329,16 @@ titlebar_padding 2
 # class                 border  bground text    indicator child_border
 # client.focused          #285577 #285577 #ffffff #285577 #285577
 
-# # Gruvbox
+# Gruvbox
 # # class                 border  bground text    indicator child_border
-# client.focused          #d79921 #d79921 #282828 #282828   #d79921
+# client.focused          #076678 #076678 #ebdbb2 #282828   #076678
 # # client.focused          #076678 #076678 #fbf1c7 #282828   #076678
 # client.focused_inactive #282828 #282828 #ebdbb2 #282828   #282828
 # client.unfocused        #282828 #282828 #ebdbb2 #282828   #282828
 # client.urgent           #2F343A #900000 #FFFFFF #900000   #900000
 # client.placeholder      #000000 #0C0C0C #FFFFFF #000000   #0C0C0C
 
-client.background       #FFFFFF
+# client.background       #FFFFFF
 
 hide_edge_borders smart
 font pango:JetBrains Mono NL 10
@@ -335,9 +347,11 @@ font pango:JetBrains Mono NL 10
 include /etc/sway/config.d/*
 
 # Startup
-exec swaync
-exec "~/.config/scripts/start-swayidle.sh"
+exec "swaync"
+exec "~/.config/scripts/start-swayidle.sh --swaylock"
 exec "/usr/libexec/kf6/polkit-kde-authentication-agent-1"
 exec "/usr/bin/udiskie"
 exec "xwayland-satellite"
+exec "flameshot"
+exec "~/.local/bin/wl-clip-persist --clipboard regular"
 
